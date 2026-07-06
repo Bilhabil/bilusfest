@@ -490,6 +490,29 @@
             color: var(--primary);
         }
 
+        .event-filter-bar {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.05);
+        }
+
+        .event-filter-bar .form-select {
+            min-height: 48px;
+            border-radius: 14px;
+            border-color: rgba(148, 163, 184, 0.22);
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .event-filter-bar .btn {
+            min-height: 48px;
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
         .event-card-copy {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -541,10 +564,31 @@
         }
 
         .event-card-location {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
             margin: 0 0 1rem;
             color: var(--muted);
             font-size: 0.98rem;
             line-height: 1.55;
+        }
+
+        .event-location-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--primary);
+            margin-top: 1px;
+        }
+
+        .event-location-text {
+            flex: 1;
+            min-width: 0;
         }
 
         .event-card-meta {
@@ -698,6 +742,7 @@
         $eventsUrl = auth()->check()
             ? (auth()->user()->role === 'admin' ? route('admin.events.index') : route('user.events.index'))
             : route('login');
+        $heroEventsUrl = route('landing', absolute: false).'#pilihan-event';
         $dashboardUrl = auth()->check()
             ? (auth()->user()->role === 'admin' ? route('admin.dashboard') : route('user.dashboard'))
             : route('register');
@@ -744,7 +789,7 @@
                         </p>
 
                         <div class="d-flex flex-column flex-sm-row gap-3">
-                            <a href="{{ $eventsUrl }}" class="btn btn-primary-custom">Lihat Event</a>
+                            <a href="{{ $heroEventsUrl }}" class="btn btn-primary-custom">Lihat Event</a>
                             <a href="#cara-kerja" class="btn btn-secondary-custom">Cara Kerja</a>
                         </div>
 
@@ -808,6 +853,33 @@
                     <a href="{{ $eventsUrl }}" class="event-section-cta">Lihat Semua Event</a>
                 </div>
 
+                <form action="{{ route('landing') }}" method="GET" class="event-filter-bar reveal">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-4">
+                            <select name="name" class="form-select">
+                                <option value="">Semua nama event</option>
+                                @foreach($eventOptions as $option)
+                                    <option value="{{ $option->name }}" @selected(($name ?? '') === $option->name)>{{ $option->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <select name="date" class="form-select">
+                                <option value="">Semua tanggal</option>
+                                @foreach($dateOptions as $option)
+                                    <option value="{{ $option['value'] }}" @selected(($date ?? '') === $option['value'])>{{ $option['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary-custom">Terapkan Filter</button>
+                            @if(!empty($name) || !empty($date))
+                                <a href="{{ route('landing') }}" class="btn btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </div>
+                </form>
+
                 <div class="row g-4">
                     @forelse ($featuredEvents as $event)
                         @php
@@ -829,15 +901,23 @@
                         <div class="col-md-4 reveal">
                             <article class="event-card">
                                 <div class="event-image" style="background-image: url('{{ $event->display_banner_url }}')">
-                                    <span class="event-badge">{{ $event->event_date->format('d M Y') }}</span>
+                                    <span class="event-badge">{{ $event->display_date }}</span>
                                 </div>
 
                                 <div class="card-body-custom">
                                     <h3 class="event-card-title">{{ $event->name }}</h3>
-                                    <p class="event-card-location">{{ $event->location }}</p>
+                                    <div class="event-card-location">
+                                        <span class="event-location-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11z"></path>
+                                                <circle cx="12" cy="10" r="2.5"></circle>
+                                            </svg>
+                                        </span>
+                                        <span class="event-location-text">{{ $event->location }}</span>
+                                    </div>
                                     <div class="event-card-meta">
                                         <span class="event-meta-pill">{{ $event->ticketCategories->count() }} kategori tiket</span>
-                                        <span class="event-meta-pill">{{ $event->event_date->format('d M Y') }}</span>
+                                        <span class="event-meta-pill">{{ $event->display_date }}</span>
                                     </div>
                                     <p class="mini-text event-card-copy">{{ $event->display_description }}</p>
 

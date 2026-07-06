@@ -35,7 +35,6 @@
     <select name="status" class="form-control">
         <option value="active" @selected(old('status',$ticket->status ?? '') == 'active')>Active</option>
         <option value="inactive" @selected(old('status',$ticket->status ?? '') == 'inactive')>Inactive</option>
-        <option value="sold_out" @selected(old('status',$ticket->status ?? '') == 'sold_out')>Sold Out</option>
     </select>
 </div>
 

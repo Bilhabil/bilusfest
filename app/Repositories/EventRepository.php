@@ -7,9 +7,12 @@ use Illuminate\Support\Facades\Storage;
 
 class EventRepository
 {
-    public function getAll()
+    public function getAll(?string $name = null, ?string $date = null)
     {
-        return Event::latest()->paginate(10);
+        return Event::filter($name, $date)
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
     }
 
     public function store(array $data): Event

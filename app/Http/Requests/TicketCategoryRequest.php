@@ -18,7 +18,7 @@ class TicketCategoryRequest extends FormRequest
             'name' => 'required|string|max:100',
             'price' => 'required|numeric|min:0',
             'quota' => 'required|integer|min:1',
-            'status' => 'required|in:active,inactive,sold_out',
+            'status' => 'required|in:active,inactive',
         ];
     }
 }

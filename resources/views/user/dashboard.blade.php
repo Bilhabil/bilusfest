@@ -135,8 +135,39 @@
         margin-bottom: 0;
     }
 
+    .dashboard-event-filter {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border-radius: 22px;
+        background: #fff;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.05);
+    }
+
+    .dashboard-event-filter .form-select {
+        min-height: 48px;
+        border-radius: 14px;
+        border-color: rgba(148, 163, 184, 0.22);
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .dashboard-event-filter .btn {
+        min-height: 48px;
+        border-radius: 14px;
+        font-weight: 700;
+    }
+
+    .empty-state-card {
+        padding: 1.25rem 1.4rem;
+        border-radius: 20px;
+        border: 1px dashed rgba(148, 163, 184, 0.28);
+        background: rgba(248, 250, 252, 0.92);
+        color: #64748B;
+    }
+
     .stat-summary-card,
-    .event-card-modern {
+    .event-card-premium {
         background: #fff;
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 24px;
@@ -150,7 +181,7 @@
     }
 
     .stat-summary-card:hover,
-    .event-card-modern:hover {
+    .event-card-premium:hover {
         transform: translateY(-4px);
         box-shadow: 0 24px 44px rgba(15, 23, 42, 0.08);
     }
@@ -186,68 +217,160 @@
         font-size: 0.95rem;
     }
 
-    .event-card-modern {
+    .event-card-premium {
         overflow: hidden;
         height: 100%;
         transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .event-card-banner {
-        height: 220px;
-        background:
-            linear-gradient(180deg, rgba(15, 23, 42, 0.02), rgba(15, 23, 42, 0.38)),
-            linear-gradient(135deg, rgba(79,70,229,0.18), rgba(124,58,237,0.12));
+    .event-banner {
+        position: relative;
+        height: 376px;
         background-size: cover;
         background-position: center;
-        position: relative;
     }
 
-    .event-card-banner::before {
-        content: "Event Aktif";
+    .event-banner::before {
+        content: "";
         position: absolute;
-        top: 16px;
-        left: 16px;
-        padding: 0.48rem 0.8rem;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba(15, 23, 42, 0.02), rgba(15, 23, 42, 0.16)),
+            radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 32%);
+    }
+
+    .event-pill {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1rem 0.7rem 0.85rem;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.92);
         color: #0F172A;
-        font-size: 0.82rem;
-        font-weight: 700;
+        font-size: 0.92rem;
+        font-weight: 800;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .event-pill::before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #F59E0B;
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.16);
     }
 
     .event-card-body {
-        padding: 1.5rem;
+        padding: 1.55rem 1.45rem 1.45rem;
     }
 
     .event-title {
-        font-size: 1.45rem;
+        font-size: 1.46rem;
         font-weight: 800;
         letter-spacing: -0.04em;
-        margin-bottom: 0.6rem;
+        margin-bottom: 1rem;
+        color: #0F172A;
     }
 
-    .event-meta {
+    .event-description {
         color: #64748B;
+        font-size: 0.98rem;
         line-height: 1.7;
-        margin-bottom: 1.2rem;
+        margin-bottom: 1.35rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 5.05em;
+    }
+
+    .event-meta-list {
+        display: grid;
+        gap: 1.1rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .event-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+    }
+
+    .event-meta-icon {
+        width: 60px;
+        height: 60px;
+        flex: 0 0 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.10), rgba(124, 58, 237, 0.08));
+        color: #4F46E5;
+    }
+
+    .event-meta-label {
+        display: block;
+        color: #94A3B8;
+        font-size: 0.96rem;
+        font-weight: 700;
+        margin-bottom: 0.1rem;
+    }
+
+    .event-meta-value {
+        display: block;
+        color: #0F172A;
+        font-weight: 700;
+        font-size: 1.03rem;
+        line-height: 1.35;
+    }
+
+    .event-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .event-status {
+        color: #64748B;
+        font-size: 1rem;
+    }
+
+    .event-status strong {
+        display: block;
+        color: #4F46E5;
+        font-size: 1.08rem;
+        font-weight: 800;
+        margin-top: 0.2rem;
     }
 
     .event-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 46px;
-        padding: 0 1.15rem;
-        border-radius: 12px;
+        min-height: 70px;
+        padding: 0 1.65rem;
+        border-radius: 20px;
         background: linear-gradient(135deg, #4F46E5, #7C3AED);
         color: #fff;
-        font-weight: 700;
+        font-weight: 800;
+        font-size: 1rem;
         text-decoration: none;
-        box-shadow: 0 14px 26px rgba(79, 70, 229, 0.18);
+        box-shadow: 0 16px 30px rgba(79, 70, 229, 0.18);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .event-link:hover {
         color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 20px 36px rgba(79, 70, 229, 0.24);
     }
 
     @media (max-width: 767.98px) {
@@ -373,22 +496,94 @@
             </div>
         </div>
 
+        <form action="{{ route('user.dashboard') }}" method="GET" class="dashboard-event-filter">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <select name="name" class="form-select">
+                        <option value="">Semua nama event</option>
+                        @foreach($eventOptions as $option)
+                            <option value="{{ $option->name }}" @selected(($name ?? '') === $option->name)>{{ $option->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select name="date" class="form-select">
+                        <option value="">Semua tanggal</option>
+                        @foreach($dateOptions as $option)
+                            <option value="{{ $option['value'] }}" @selected(($date ?? '') === $option['value'])>{{ $option['label'] }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn dashboard-btn-primary">Terapkan Filter</button>
+                    @if(!empty($name) || !empty($date))
+                        <a href="{{ route('user.dashboard') }}" class="btn btn-outline-secondary">Reset</a>
+                    @endif
+                </div>
+            </div>
+        </form>
+
         <div class="row g-4">
-            @foreach($latestEvents as $event)
+            @forelse($latestEvents as $event)
                 <div class="col-md-6 col-xl-4">
-                    <article class="event-card-modern">
+                    <article class="event-card-premium">
                         <div
-                            class="event-card-banner"
-                            style="background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.42)), url('{{ $event->display_banner_url }}');"
-                        ></div>
+                            class="event-banner"
+                            style="background-image: url('{{ $event->display_banner_url }}');"
+                        >
+                            <span class="event-pill">Event Aktif</span>
+                        </div>
+
                         <div class="event-card-body">
                             <h3 class="event-title">{{ $event->name }}</h3>
-                            <div class="event-meta">{{ $event->location }}</div>
-                            <a href="{{ route('user.events.show', $event) }}" class="event-link">Lihat Detail</a>
+                            <p class="event-description">{{ $event->display_description }}</p>
+
+                            <div class="event-meta-list">
+                                <div class="event-meta-item">
+                                    <span class="event-meta-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11z"></path>
+                                            <circle cx="12" cy="10" r="2.5"></circle>
+                                        </svg>
+                                    </span>
+                                    <span>
+                                        <span class="event-meta-label">Lokasi</span>
+                                        <span class="event-meta-value">{{ $event->location }}</span>
+                                    </span>
+                                </div>
+
+                                <div class="event-meta-item">
+                                    <span class="event-meta-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                                            <path d="M16 3v4M8 3v4M3 11h18"></path>
+                                        </svg>
+                                    </span>
+                                    <span>
+                                        <span class="event-meta-label">Jadwal</span>
+                                        <span class="event-meta-value">{{ $event->display_date_time }}</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="event-footer">
+                                <div class="event-status">
+                                    Status
+                                    <strong>Siap Dipesan</strong>
+                                </div>
+
+                                <a href="{{ route('user.events.show', $event) }}" class="event-link">Lihat Detail</a>
+                            </div>
                         </div>
                     </article>
                 </div>
-            @endforeach
+            @empty
+                <div class="col-12">
+                    <div class="empty-state-card">
+                        Tidak ada event yang cocok dengan filter yang dipilih.
+                    </div>
+                </div>
+            @endforelse
         </div>
     </section>
 </div>

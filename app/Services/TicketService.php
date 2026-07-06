@@ -50,6 +50,7 @@ class TicketService
                     ]);
 
                     $detail->ticketCategory->increment('sold');
+                    $detail->ticketCategory->refresh()->syncAvailabilityStatus($detail->ticketCategory->status);
                 }
             }
         });

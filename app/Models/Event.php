@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
 class Event extends Model
@@ -22,6 +24,32 @@ class Event extends Model
     protected $casts = [
         'event_date' => 'datetime',
     ];
+
+    public function getDisplayDateAttribute(): string
+    {
+        return $this->event_date->locale('id')->translatedFormat('l, d F Y');
+    }
+
+    public function getDisplayDateTimeAttribute(): string
+    {
+        return $this->event_date->locale('id')->translatedFormat('l, d F Y H:i');
+    }
+
+    public function scopeFilter(Builder $query, ?string $name = null, ?string $date = null): Builder
+    {
+        $name = trim((string) $name);
+        $date = trim((string) $date);
+
+        if ($name !== '') {
+            $query->where('name', $name);
+        }
+
+        if ($date !== '') {
+            $query->whereDate('event_date', Carbon::parse($date)->toDateString());
+        }
+
+        return $query;
+    }
 
     public function getDisplayBannerUrlAttribute(): string
     {

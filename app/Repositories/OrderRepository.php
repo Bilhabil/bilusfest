@@ -17,7 +17,7 @@ class OrderRepository
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            $available = $ticketCategory->quota - $ticketCategory->sold;
+            $available = $ticketCategory->remaining_quota;
 
             if ($quantity > $available) {
                 throw new \Exception('Jumlah tiket melebihi sisa kuota.');

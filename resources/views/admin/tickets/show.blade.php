@@ -9,7 +9,8 @@
         <p><b>Harga:</b> Rp {{ number_format($ticket->price,0,',','.') }}</p>
         <p><b>Kuota:</b> {{ $ticket->quota }}</p>
         <p><b>Terjual:</b> {{ $ticket->sold }}</p>
-        <p><b>Status:</b> {{ $ticket->status }}</p>
+        <p><b>Sisa:</b> {{ $ticket->remaining_quota }}</p>
+        <p><b>Status:</b> {{ $ticket->availability_status }}</p>
         <a href="{{ route('admin.tickets.index') }}" class="btn btn-secondary">Kembali</a>
     </div></div>
 </div>

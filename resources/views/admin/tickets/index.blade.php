@@ -21,8 +21,8 @@
                             <td>Rp {{ number_format($ticket->price,0,',','.') }}</td>
                             <td>{{ $ticket->quota }}</td>
                             <td>{{ $ticket->sold }}</td>
-                            <td>{{ $ticket->quota - $ticket->sold }}</td>
-                            <td>{{ $ticket->status }}</td>
+                            <td>{{ $ticket->remaining_quota }}</td>
+                            <td>{{ $ticket->availability_status }}</td>
                             <td>
                                 <a href="{{ route('admin.tickets.show',$ticket) }}" class="btn btn-info btn-sm">Detail</a>
                                 <a href="{{ route('admin.tickets.edit',$ticket) }}" class="btn btn-warning btn-sm">Edit</a>

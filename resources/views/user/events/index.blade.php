@@ -36,6 +36,30 @@
         gap: 1rem;
     }
 
+    .events-search {
+        margin-top: 1.2rem;
+        padding: 1rem;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.04);
+    }
+
+    .events-search .form-control,
+    .events-search .form-select {
+        min-height: 48px;
+        border-radius: 14px;
+        border-color: rgba(148, 163, 184, 0.22);
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .events-search .btn {
+        min-height: 48px;
+        border-radius: 14px;
+        font-weight: 700;
+    }
+
     .summary-card {
         padding: 1.2rem;
         border-radius: 22px;
@@ -308,6 +332,33 @@
                 <strong>Live</strong>
             </div>
         </div>
+
+        <form action="{{ route('user.events.index') }}" method="GET" class="events-search">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <select name="name" class="form-select">
+                        <option value="">Semua nama event</option>
+                        @foreach($eventOptions as $option)
+                            <option value="{{ $option->name }}" @selected(($name ?? '') === $option->name)>{{ $option->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select name="date" class="form-select">
+                        <option value="">Semua tanggal</option>
+                        @foreach($dateOptions as $option)
+                            <option value="{{ $option['value'] }}" @selected(($date ?? '') === $option['value'])>{{ $option['label'] }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary-custom">Cari</button>
+                    @if(!empty($name) || !empty($date))
+                        <a href="{{ route('user.events.index') }}" class="btn btn-outline-secondary">Reset</a>
+                    @endif
+                </div>
+            </div>
+        </form>
     </section>
 
     <section class="events-grid">
@@ -349,7 +400,7 @@
                                     </span>
                                     <span>
                                         <span class="event-meta-label">Jadwal</span>
-                                        <span class="event-meta-value">{{ $event->event_date->format('d M Y, H:i') }}</span>
+                                        <span class="event-meta-value">{{ $event->display_date_time }}</span>
                                     </span>
                                 </div>
                             </div>

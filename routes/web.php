@@ -19,8 +19,13 @@ use App\Http\Controllers\Payment\MidtransWebhookController;
 use App\Http\Controllers\TicketValidationController;
 
 Route::get('/', function () {
-    $featuredEvents = Event::query()
-        ->where('status', 'active')
+    $name = request()->string('name')->trim()->toString();
+    $date = request()->string('date')->trim()->toString();
+
+    $activeEvents = Event::query()->where('status', 'active');
+
+    $featuredEvents = (clone $activeEvents)
+        ->filter($name, $date)
         ->with(['ticketCategories' => function ($query) {
             $query->where('status', 'active');
         }])
@@ -28,7 +33,23 @@ Route::get('/', function () {
         ->take(3)
         ->get();
 
-    return view('landing', compact('featuredEvents'));
+    $eventOptions = (clone $activeEvents)
+        ->orderBy('name')
+        ->get(['id', 'name', 'event_date']);
+    $eventOptions = $eventOptions->unique('name')->values();
+
+    $dateOptions = (clone $activeEvents)
+        ->select('event_date')
+        ->orderBy('event_date')
+        ->get()
+        ->map(fn ($event) => [
+            'value' => $event->event_date->format('Y-m-d'),
+            'label' => $event->event_date->locale('id')->translatedFormat('l, d F Y'),
+        ])
+        ->unique('value')
+        ->values();
+
+    return view('landing', compact('featuredEvents', 'eventOptions', 'dateOptions', 'name', 'date'));
 })->name('landing');
 
 Route::get('/ticket/validate/{ticketNumber}', [TicketValidationController::class, 'validateTicket'])
@@ -91,5 +112,10 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/reports/export/excel', [ReportController::class, 'exportExcel'])
             ->name('reports.export.excel');
     });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+});
 
 require __DIR__.'/auth.php';

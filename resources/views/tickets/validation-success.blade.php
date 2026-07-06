@@ -164,7 +164,7 @@
                 </div>
                 <div class="info-card">
                     <small>Tanggal</small>
-                    <strong>{{ $ticket->orderDetail->ticketCategory->event->event_date->format('d M Y H:i') }}</strong>
+                    <strong>{{ $ticket->orderDetail->ticketCategory->event->display_date_time }}</strong>
                 </div>
                 <div class="info-card">
                     <small>Lokasi</small>

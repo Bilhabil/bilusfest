@@ -8,7 +8,7 @@
         <div class="card-body">
             <h4>{{ $event->name }}</h4>
             <p>{{ $event->description }}</p>
-            <p><b>Tanggal:</b> {{ $event->event_date->format('d M Y H:i') }}</p>
+            <p><b>Tanggal:</b> {{ $event->display_date_time }}</p>
             <p><b>Lokasi:</b> {{ $event->location }}</p>
             <p><b>Status:</b> {{ $event->status }}</p>
             <a href="{{ route('admin.events.index') }}" class="btn btn-secondary">Kembali</a>

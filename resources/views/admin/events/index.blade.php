@@ -9,6 +9,35 @@
 
     @if(session('success')) <div class="alert alert-success">{{ session('success') }}</div> @endif
 
+    <form action="{{ route('admin.events.index') }}" method="GET" class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <select name="name" class="form-select">
+                        <option value="">Semua nama event</option>
+                        @foreach($eventOptions as $option)
+                            <option value="{{ $option->name }}" @selected(($name ?? '') === $option->name)>{{ $option->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select name="date" class="form-select">
+                        <option value="">Semua tanggal</option>
+                        @foreach($dateOptions as $option)
+                            <option value="{{ $option['value'] }}" @selected(($date ?? '') === $option['value'])>{{ $option['label'] }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Cari</button>
+                    @if(!empty($name) || !empty($date))
+                        <a href="{{ route('admin.events.index') }}" class="btn btn-outline-secondary">Reset</a>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </form>
+
     <div class="card shadow-sm border-0">
         <div class="card-body table-responsive">
             <table class="table table-bordered align-middle">
@@ -18,7 +47,7 @@
                         <tr>
                             <td>@if($event->banner)<img src="{{ asset('storage/'.$event->banner) }}" width="90">@else - @endif</td>
                             <td>{{ $event->name }}</td>
-                            <td>{{ $event->event_date->format('d M Y H:i') }}</td>
+                            <td>{{ $event->display_date_time }}</td>
                             <td>{{ $event->location }}</td>
                             <td>{{ $event->status }}</td>
                             <td>

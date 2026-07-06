@@ -264,7 +264,7 @@
                         <tr><td class="meta-label">Nomor Tiket</td><td class="meta-separator">:</td><td>{{ $ticket->ticket_number }}</td></tr>
                         <tr><td class="meta-label">Kategori</td><td class="meta-separator">:</td><td>{{ $category->name }}</td></tr>
                         <tr><td class="meta-label">Harga</td><td class="meta-separator">:</td><td>Rp {{ number_format($category->price,0,',','.') }}</td></tr>
-                        <tr><td class="meta-label">Tanggal</td><td class="meta-separator">:</td><td>{{ $event->event_date->format('d M Y H:i') }}</td></tr>
+                        <tr><td class="meta-label">Tanggal</td><td class="meta-separator">:</td><td>{{ $event->display_date_time }}</td></tr>
                         <tr><td class="meta-label">Lokasi</td><td class="meta-separator">:</td><td>{{ $event->location }}</td></tr>
                     </table>
                 </td>

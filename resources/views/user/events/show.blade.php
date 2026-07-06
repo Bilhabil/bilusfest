@@ -34,7 +34,8 @@
         return [
             'name' => $ticket->name,
             'price' => $ticket->price,
-            'quota' => $ticket->quota - $ticket->sold,
+            'quota' => $ticket->remaining_quota,
+            'is_sold_out' => $ticket->is_sold_out,
             'position' => $blueprint['position'],
             'tone' => $blueprint['tone'],
             'note' => $blueprint['note'],
@@ -228,6 +229,16 @@
         border-radius: 14px;
         min-height: 46px;
         font-weight: 700;
+    }
+
+    .event-full-description {
+        color: #334155;
+        font-size: 1.02rem;
+        line-height: 1.8;
+        background: #F8FAFC;
+        border-radius: 22px;
+        padding: 2rem;
+        border: 1px solid rgba(148, 163, 184, 0.15);
     }
 
     .layout-map {
@@ -492,6 +503,10 @@
 </style>
 
 <div class="container event-detail-page">
+    @if(session('error'))
+        <div class="alert alert-danger mt-3">{{ session('error') }}</div>
+    @endif
+
     <div class="detail-hero">
         <div class="detail-hero-media">
             <div class="detail-hero-fallback">
@@ -516,7 +531,7 @@
                     </div>
                     <div>
                         <small>Tanggal</small>
-                        <strong>{{ $event->event_date->format('d M Y H:i') }}</strong>
+                        <strong>{{ $event->display_date_time }}</strong>
                     </div>
                 </div>
 
@@ -537,6 +552,15 @@
     </div>
 
     <div class="section-card">
+        <div class="section-heading">Deskripsi Konser</div>
+        <p class="section-subtitle">Informasi lengkap mengenai konser, jadwal tampil artis, dan panduan penting bagi pengunjung.</p>
+
+        <div class="event-full-description mt-3">
+            {!! nl2br(e($event->description)) !!}
+        </div>
+    </div>
+
+    <div class="section-card">
         <div class="section-heading">Pilih Kategori Tiket</div>
         <p class="section-subtitle">Semua kategori sudah disusun agar mudah dipilih sesuai preferensi tempat duduk dan akses konser.</p>
 
@@ -545,8 +569,17 @@
                 <div class="ticket-card">
                     <h5>{{ $ticket->name }}</h5>
                     <div class="price">Rp {{ number_format($ticket->price,0,',','.') }}</div>
-                    <div class="quota">Sisa: {{ $ticket->quota - $ticket->sold }}</div>
-                    <a href="{{ route('user.checkout.create', $ticket) }}" class="btn btn-primary w-100">Beli Tiket</a>
+                    <div class="quota">
+                        Sisa: {{ $ticket->remaining_quota }}
+                        @if($ticket->is_sold_out)
+                            <span class="badge bg-danger ms-2">Sold Out</span>
+                        @endif
+                    </div>
+                    @if($ticket->is_sold_out)
+                        <button class="btn btn-secondary w-100" disabled>Sold Out</button>
+                    @else
+                        <a href="{{ route('user.checkout.create', $ticket) }}" class="btn btn-primary w-100">Beli Tiket</a>
+                    @endif
                 </div>
             @endforeach
         </div>

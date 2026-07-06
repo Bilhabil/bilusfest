@@ -20,6 +20,12 @@ class CheckoutController extends Controller
     {
         $ticketCategory->load('event');
 
+        if ($ticketCategory->is_sold_out) {
+            return redirect()
+                ->route('user.events.show', $ticketCategory->event)
+                ->with('error', 'Tiket sudah sold out.');
+        }
+
         return view('user.checkout.create', compact('ticketCategory'));
     }
 
@@ -28,6 +34,10 @@ class CheckoutController extends Controller
         $request->validate([
             'quantity' => 'required|integer|min:1',
         ]);
+
+        if ($ticketCategory->is_sold_out) {
+            return back()->with('error', 'Tiket sudah sold out.');
+        }
 
         try {
             $order = $this->orderRepository->createOrder($ticketCategory, $request->quantity);

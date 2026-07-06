@@ -15,12 +15,18 @@ class TicketCategoryRepository
     {
         $data['sold'] = 0;
 
-        return TicketCategory::create($data);
+        $ticketCategory = TicketCategory::create($data);
+        $ticketCategory->syncAvailabilityStatus($data['status'] ?? 'active');
+
+        return $ticketCategory;
     }
 
     public function update(TicketCategory $ticketCategory, array $data)
     {
-        return $ticketCategory->update($data);
+        $ticketCategory->update($data);
+        $ticketCategory->syncAvailabilityStatus($data['status'] ?? $ticketCategory->status);
+
+        return true;
     }
 
     public function delete(TicketCategory $ticketCategory)

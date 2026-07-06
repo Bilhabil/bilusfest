@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\EventRequest;
 use App\Models\Event;
 use App\Repositories\EventRepository;
+use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
@@ -16,11 +17,28 @@ class EventController extends Controller
         $this->eventRepository = $eventRepository;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $events = $this->eventRepository->getAll();
+        $name = $request->string('name')->trim()->toString();
+        $date = $request->string('date')->trim()->toString();
+        $events = $this->eventRepository->getAll($name, $date);
+        $eventOptions = Event::query()
+            ->orderBy('name')
+            ->get(['name', 'event_date'])
+            ->unique('name')
+            ->values();
+        $dateOptions = Event::query()
+            ->select('event_date')
+            ->orderBy('event_date')
+            ->get()
+            ->map(fn ($event) => [
+                'value' => $event->event_date->format('Y-m-d'),
+                'label' => $event->event_date->locale('id')->translatedFormat('l, d F Y'),
+            ])
+            ->unique('value')
+            ->values();
 
-        return view('admin.events.index', compact('events'));
+        return view('admin.events.index', compact('events', 'name', 'date', 'eventOptions', 'dateOptions'));
     }
 
     public function create()
